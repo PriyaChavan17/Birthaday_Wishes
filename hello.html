@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Abhijeet 🎉</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Quicksand',sans-serif;
+    color:white;
+    text-align:center;
+}
+
+/* INTRO (UNCHANGED) */
+.intro-screen{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+    transition:1s;
+}
+.intro-screen.hidden{opacity:0;visibility:hidden;}
+
+.intro-screen h2{
+    font-family:'Dancing Script';
+    font-size:2rem;
+    animation:pulse 2s infinite;
+}
+
+.start-btn{
+    margin-top:20px;
+    padding:15px 40px;
+    border:none;
+    border-radius:30px;
+    background:#41df88;
+    color:white;
+    cursor:pointer;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+@keyframes pulse{
+0%,100%{opacity:1;}
+50%{opacity:0.6;}
+}
+
+/* MAIN */
+.container{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+}
+
+/* NAME */
+#name{
+    font-family:'Dancing Script';
+    font-size:3.5rem;
+}
+
+#text{opacity:0;margin-top:20px;}
+
+/* GIF */
+.gif-box img{
+    width:200px;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+/* ✅ SLIDESHOW FIXED */
+.slider{
+    width:260px;
+    height:260px;
+    overflow:hidden;
+    border-radius:20px;
+    margin-top:30px;
+    display:none;
+    position:relative;
+}
+
+.slides img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    position:absolute;
+    top:0;
+    left:0;
+    opacity:0;
+    transition:opacity 1s ease-in-out;
+}
+
+.slides img.active{
+    opacity:1;
+}
+
+/* CAKE */
+.cake-section{opacity:0;margin-top:40px;transition:1s;}
+.cake-section.show{opacity:1;}
+
+.cake{
+    font-size:110px;
+    cursor:pointer;
+}
+
+/* FINAL */
+#final{
+    opacity:0;
+    margin-top:40px;
+    transition:1.5s;
+}
+#final.show{opacity:1;}
+
+/* FIREWORK */
+.spark{
+    position:fixed;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:gold;
+    animation:explode 1s forwards;
+}
+@keyframes explode{
+to{transform:translate(var(--x),var(--y));opacity:0;}
+}
+
+/* MUSIC */
+.music-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    border:none;
+    border-radius:50%;
+    padding:10px;
+    background:#ff6b6b;
+    color:white;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro-screen" id="intro">
+    <h2>Someone special has a birthday today... 🎂</h2>
+    <button class="start-btn" onclick="startExperience()">Open Your Surprise 💝</button>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+<h1 id="name"></h1>
+<p id="text"></p>
+
+<!-- GIF -->
+<div class="gif-box">
+<img id="funGif" src="https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif">
+</div>
+
+<!-- ✅ 14 IMAGE SLIDESHOW -->
+<div class="slider" id="slider">
+    <div class="slides">
+        <img src="image1.jpeg">
+        <img src="image2.jpeg">
+        <img src="image3.jpeg">
+        <img src="image4.jpeg">
+        <img src="image5.jpeg">
+        <img src="image6.jpeg">
+        <img src="image7.jpeg">
+        <img src="image8.jpeg">
+        <img src="image10.jpeg">
+        <img src="image11.jpeg">
+        <img src="image13.jpeg">
+        <img src="image14.jpeg">
+    </div>
+</div>
+
+<!-- CAKE -->
+<div class="cake-section" id="cakeSection">
+<p>🎂 Make a wish and tap the cake 😎</p>
+<div class="cake" onclick="blowCandles()">🎂</div>
+</div>
+
+<!-- FINAL -->
+<div id="final">
+<h2>Happy Birthday Abhijeet 🎉</h2>
+<p>
+Bro you survived another year 😂🔥<br><br>
+More fun, more chaos, more memories incoming 😎<br><br>
+Stay awesome always 💯
+</p>
+</div>
+
+</div>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<audio id="bgMusic" loop>
+<source src="birthday-music.mp3">
+</audio>
+
+<script>
+
+// START
+function startExperience(){
+document.getElementById("intro").classList.add("hidden");
+typeName();
+}
+
+// NAME
+let nameText="Abhijeet 😎",i=0;
+function typeName(){
+if(i<nameText.length){
+document.getElementById("name").innerHTML+=nameText[i++];
+setTimeout(typeName,120);
+}else typeMsg();
+}
+
+// TEXT
+let msg="A special day for an awesome friend 🎉";
+let j=0;
+
+function typeMsg(){
+document.getElementById("text").style.opacity="1";
+
+if(j<msg.length){
+document.getElementById("text").innerHTML+=msg[j++];
+setTimeout(typeMsg,40);
+}else{
+document.getElementById("slider").style.display="block";
+document.getElementById("cakeSection").classList.add("show");
+}
+}
+
+// ✅ SLIDESHOW JS (SLOW + SMOOTH)
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slides img");
+
+slides[0].classList.add("active");
+
+function showSlides(){
+slides[currentSlide].classList.remove("active");
+currentSlide = (currentSlide + 1) % slides.length;
+slides[currentSlide].classList.add("active");
+}
+
+// 🔥 5 seconds per image (slow & nice)
+setInterval(showSlides, 5000);
+
+// CAKE
+function blowCandles(){
+document.getElementById("final").classList.add("show");
+
+// FUN GIF CHANGE 😂
+document.getElementById("funGif").src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif";
+
+setInterval(firework,500);
+}
+
+// FIREWORK
+function firework(){
+for(let i=0;i<15;i++){
+let s=document.createElement("div");
+s.className="spark";
+
+let a=Math.random()*2*Math.PI;
+let r=Math.random()*100;
+
+s.style.setProperty('--x',Math.cos(a)*r+"px");
+s.style.setProperty('--y',Math.sin(a)*r+"px");
+
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),1000);
+}
+}
+
+// MUSIC
+let playing=false;
+function toggleMusic(){
+let m=document.getElementById("bgMusic");
+if(playing){m.pause();}
+else m.play();
+playing=!playing;
+}
+
+</script>
+
+</body>
+</html>
